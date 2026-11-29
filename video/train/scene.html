@@ -286,10 +286,11 @@ const basket=new THREE.Group();IN.add(basket);basket.position.set(0,0,0);{box(1.
 /* ================= caméra & mise en scène ================= */
 const cam=new THREE.PerspectiveCamera(50,W/H,.03,1500);
 const toW=(x,y,z)=>train.localToWorld(V(x,y,z));
-function camL(p,l,fov,up){cam.fov=fov;cam.updateProjectionMatrix();train.updateMatrixWorld(true);cam.up.set(...(up||[0,1,0]));cam.position.copy(toW(...p));cam.lookAt(toW(...l))}
-function camW(p,l,fov){cam.up.set(0,1,0);cam.fov=fov;cam.updateProjectionMatrix();cam.position.set(...p);cam.lookAt(...l)}
+const LOOK=new THREE.Vector3();
+function camL(p,l,fov,up){cam.fov=fov;cam.updateProjectionMatrix();train.updateMatrixWorld(true);cam.up.set(...(up||[0,1,0]));cam.position.copy(toW(...p));LOOK.copy(toW(...l));cam.lookAt(LOOK)}
+function camW(p,l,fov){cam.up.set(0,1,0);cam.fov=fov;cam.updateProjectionMatrix();cam.position.set(...p);LOOK.set(...l);cam.lookAt(LOOK)}
 function put(C,x,y,z,ry=0,parent=IN){C.g.visible=true;parent.add(C.g);C.g.position.set(x,y,z);C.g.rotation.y=ry}
-function sitPose(C){for(const l of C.legs)l.rotation.x=-Math.PI/2*.95}
+function sitPose(C){for(const l of C.legs)l.rotation.x=-Math.PI/2*.95;C.g.position.y+=-2*C.s+.25}
 function walk(C,t,amp=.6,sp=8){C.legs[0].rotation.x=Math.sin(t*sp)*amp;C.legs[1].rotation.x=-Math.sin(t*sp)*amp;C.arms[0].rotation.x=-Math.sin(t*sp)*amp*.7;C.arms[1].rotation.x=Math.sin(t*sp)*amp*.7}
 function breathe(C,t,k=1){C.torso.scale.y=1+Math.sin(t*2.2)*.012*k}
 function trainAt(x,t,sway=1){train.position.set(x,0,0);train.rotation.x=Math.sin(t*7.3)*.0025*sway;train.position.y=Math.sin(t*13)*.008*sway}
@@ -307,10 +308,10 @@ SH["1"]=(u,t)=>{setEnv("dusk");trainAt(-90+t*16,t);camW([train.position.x+30-t*1
 SH["2"]=(u,t,d)=>{setEnv("dusk");laundry.visible=true;trainAt(-40+t*16,t);const k=Math.floor(u*3);
  if(k===0){basket.visible=true;put(baby,0,.3,.42,0);baby.g.rotation.set(-Math.PI/2,0,0);baby.setFace("base");breathe(baby,t,3);laundry.visible=false;camL([.05,2.2,1.25],[0,.3,-.2],34)}
  else if(k===1){const lt=t-d/3;put(kidA,5-lt*3.2,0,-.2,-Math.PI/2);put(kidB,6.4-lt*3.2,0,.35,-Math.PI/2);walk(kidA,lt,.9,12);walk(kidB,lt+.3,.9,12);camL([-3.5,.9,.9],[3,.8,0],48)}
- else{put(elder2,3,.55,1.6,Math.PI);sitPose(elder2);elder2.setFace("sleep",{closed:true,mouth:"o"});elder2.head.rotation.z=.28;breathe(elder2,t,2);camL([1.5,1.75,-.3],[3,1.55,1.6],42)}};
+ else{put(elder2,3,.55,1.6,Math.PI);sitPose(elder2);elder2.setFace("sleep",{closed:true,mouth:"o"});elder2.head.rotation.z=.28;breathe(elder2,t,2);camL([.6,2.1,.1],[3,1.9,1.6],42)}};
 /* 3 — potager, eau, panneau */
 SH["3"]=(u,t,d)=>{setEnv("dusk");trainAt(-20+t*16,t);
- if(t<d*.55){camL([-15+t*1.2,13,13],[-2,4.3,0],42)}else{const lt=(t-d*.55)/(d*.45);camL([9.6-lt*.4,2.6,-.4],[12,2.85,0],34-lt*6)}};
+ if(t<d*.5){camL([-15+t*2.4,13-t,13],[-2,4.3,0],42)}else{const lt=(t-d*.55)/(d*.45);camL([9.6-lt*.4,2.6,-.4],[12,2.85,0],34-lt*6)}};
 /* 4 — les anciens */
 SH["4"]=(u,t)=>{setEnv("dusk");trainAt(10+t*16,t);eldersTable.visible=true;laundry.visible=false;
  put(elder2,-1.1,.55,0,Math.PI/2);sitPose(elder2);put(elise,0,.55,-.9,0);sitPose(elise);put(elder3,0,.55,.9,Math.PI);sitPose(elder3);
@@ -378,7 +379,7 @@ SH["22"]=(u,t)=>{setEnv("night");trainAt(PATCH.x-5.4,t,.1);const z=lerp(-.55,.25
 /* 23 — la porte */
 SH["23"]=(u,t)=>{setEnv("night");trainAt(PATCH.x+20+t*4,t,.5);camL([6.6+u*1.4,2.4,-1.6+u*.3],[11.8,1.95,.2],52-u*6)};
 /* 24 — la main sur le levier */
-SH["24"]=(u,t)=>{setEnv("night");trainAt(PATCH.x+30+t*4,t,.5);handProp.visible=true;const r=ease(clamp(u*1.4));handProp.position.set(lerp(10.3,11.42,r),lerp(1.3,2.02,r),lerp(-.6,.62,r));handProp.lookAt(toW(12,2.1,.75));
+SH["24"]=(u,t)=>{setEnv("night");trainAt(PATCH.x+30+t*4,t,.5);handProp.visible=t>.3;const r=ease(clamp(u*1.4));handProp.position.set(lerp(10.9,11.42,r),lerp(1.15,2.02,r),lerp(-.1,.62,r));handProp.lookAt(toW(12,2.1,.75));
  camL([10.0,2.25,-1.0],[11.7,1.95,.5],42)};
 /* 25 — vote */
 SH["25"]=(u,t)=>{SH["24"](1,2.59);vote.style.opacity=clamp(t/.4)};
@@ -388,7 +389,17 @@ const composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scen
 const bloom=new UnrealBloomPass(new THREE.Vector2(W,H),.32,.5,.92);composer.addPass(bloom);composer.addPass(new OutputPass());
 function shotAt(t){let s=TL.shots[0];for(const x of TL.shots)if(t>=x.start)s=x;return s}
 window.TOTAL=TL.total;
-window.renderAt=(t)=>{const s=shotAt(t);resetAll();const lt=Math.max(0,t-s.start);const u=clamp(lt/s.dur);SH[s.id](u,lt,s.dur);sunFollow();composer.render();return s.id};
+const NOCUT=new Set(["2","3","10","21","25","18"]);const CUT=1.6;
+function rhythm(id,lt,dur,t){
+  if(!NOCUT.has(id)&&dur>CUT*1.35){const k=Math.floor(lt/CUT);const v=k%3;const dir=(hash(+id*7+k)>.5?1:-1);
+    if(v===1){cam.fov*=0.7}
+    else if(v===2){const off=cam.position.clone().sub(LOOK);off.applyAxisAngle(new THREE.Vector3(0,1,0),.24*dir).multiplyScalar(.9);cam.position.copy(LOOK).add(off);cam.lookAt(LOOK);cam.fov*=0.9}
+    const e=lt-k*CUT;cam.fov*=1+0.07*Math.max(0,1-e/0.22);}
+  else{cam.fov*=1+0.06*Math.max(0,1-lt/0.22)}
+  cam.rotateX(Math.sin(t*1.7)*.006+Math.sin(t*4.3)*.002);cam.rotateY(Math.sin(t*1.3+1)*.006);cam.rotateZ(Math.sin(t*0.9+2)*.008);
+  cam.updateProjectionMatrix();}
+window.renderAt=(t)=>{const s=shotAt(t);resetAll();const lt=Math.max(0,t-s.start);const u=clamp(lt/s.dur);SH[s.id](u,lt,s.dur);rhythm(s.id,lt,s.dur,t);sunFollow();composer.render();return s.id};
+window.CUTS=()=>{const c=[];for(const s of TL.shots){c.push(s.start);if(!NOCUT.has(s.id)&&s.dur>CUT*1.35)for(let x=CUT;x<s.dur-.3;x+=CUT)c.push(s.start+x)}return c};
 await document.fonts.ready;
 window.__ready=true;
 </script>

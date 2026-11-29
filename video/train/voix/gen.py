@@ -8,10 +8,11 @@ sec={'main':src.split('## PARTIE PRINCIPALE')[1].split('## FIN A')[0],
      'A':src.split('## FIN A')[1].split('## FIN B')[0],
      'B':src.split('## FIN B')[1].split('## Notes')[0]}[part]
 rows=re.findall(r'^\| ([A-Z]?\d+) \| (.+?) \| (.+?) \|$',sec,re.M)
-VOICE='fr-FR-RemyMultilingualNeural'
+VOICE='fr-FR-HenriNeural'
+FIX=[('23 h 12','vingt-trois heures douze'),('212','deux cent douze'),('3 000','trois mille'),('CRAC.','Crac !'),('« ',''),(' »','')]
 async def one(pid,text):
     words=[]
-    c=edge_tts.Communicate(text,VOICE,rate='-6%',pitch='+4Hz',boundary='WordBoundary',proxy=PROXY)
+    c=edge_tts.Communicate(text,VOICE,rate='+22%',pitch='+6Hz',boundary='WordBoundary',proxy=PROXY)
     with open(f'{pid}.mp3','wb') as f:
         async for ch in c.stream():
             if ch['type']=='audio': f.write(ch['data'])
@@ -23,6 +24,7 @@ async def main():
     for pid,vo,vis in rows:
         if 'pas de voix' in vo: out.append({'id':pid,'text':'','dur':0,'words':[]}); continue
         t=vo.replace('*','').strip()
+        for a,b in FIX: t=t.replace(a,b)
         out.append(await one(pid,t)); print(pid, round(out[-1]['dur'],2), len(out[-1]['words']))
     json.dump(out,open(f'timing_{part}.json','w'),ensure_ascii=False,indent=1)
 asyncio.run(main())
