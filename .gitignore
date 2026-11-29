@@ -6,3 +6,5 @@ video/train/*.wav
 video/train/render_*.log
 video/train/sortie/
 video/train/voix/ancien/
+video/train/voix_qwen/*.wav
+video/train/voix_qwen/l.txt
