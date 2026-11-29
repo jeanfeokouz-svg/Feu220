@@ -1,1 +1,6 @@
 node_modules/
+node_modules
+video/train/frames/
+video/train/prev/
+video/train/*.wav
+video/train/render_*.log
