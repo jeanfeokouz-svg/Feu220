@@ -12,7 +12,7 @@ VOICE='fr-FR-HenriNeural'
 FIX=[('23 h 12','vingt-trois heures douze'),('212','deux cent douze'),('3 000','trois mille'),('CRAC.','Crac !'),('« ',''),(' »','')]
 async def one(pid,text):
     words=[]
-    c=edge_tts.Communicate(text,VOICE,rate='+22%',pitch='+6Hz',boundary='WordBoundary',proxy=PROXY)
+    c=edge_tts.Communicate(text,VOICE,rate='+50%',pitch='+8Hz',boundary='WordBoundary',proxy=PROXY)
     with open(f'{pid}.mp3','wb') as f:
         async for ch in c.stream():
             if ch['type']=='audio': f.write(ch['data'])
