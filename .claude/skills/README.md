@@ -13,6 +13,8 @@ Les scripts de vérification partagés (`probe-mp4.sh`, `seek-shot.sh`, `contact
 | cartoon-3d-short | Histoire courte cartoon 2D dans un monde 3D (three.js + Remotion), vertical 9:16 | mromidev/claude-animated-shorts | MIT |
 | anything2explainer | Explainer long 16:9 (Remotion), très lourd (plusieurs agents, ~2 h) | Vincentwei1021/anything2explainer | **PolyForm Noncommercial** : usage commercial interdit sans l'accord de l'auteur |
 
+| tiktok | Notre pipeline complet : histoire interactive → vidéo TikTok en code (three.js), voix Qwen3-TTS, musique, sous-titres, vote A/B | maison | — |
+
 Notes
 - `cartoon-3d-short` : les images de référence d'une chaîne tierce n'ont volontairement pas été copiées (`references/frames`, `sheets`, `reports`). Le SKILL.md y fait référence, ignore ces renvois.
 - `anything2explainer` : horizontal uniquement (pas de 9:16) et licence non commerciale.
