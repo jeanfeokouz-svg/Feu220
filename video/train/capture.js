@@ -6,9 +6,9 @@ const srv = http.createServer((q, r) => { const f = path.join(__dirname, decodeU
 const [mode, a, b, pr='2', fps='24', outDir='frames'] = process.argv.slice(2);
 (async () => {
   const br = await chromium.launch({ args: ['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'] });
-  const p = await br.newPage({ viewport: { width: 540, height: 960 } });
+  const p = await br.newPage({ viewport: { width: 540, height: 960 }, deviceScaleFactor: 2 });
   p.on('pageerror', e => console.log('ERR', e.message)); p.on('console', m => m.type()==='error' && console.log('CONSOLE', m.text()));
-  await p.goto(`http://localhost:${port}/scene.html?pr=${pr}`);
+  await p.goto(`http://localhost:${port}/scene.html?pr=2`);
   await p.waitForFunction(() => window.__ready, null, { timeout: 120000 });
   fs.mkdirSync(outDir, { recursive: true });
   if (mode === 'preview') {

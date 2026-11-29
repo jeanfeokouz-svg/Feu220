@@ -4,3 +4,4 @@ video/train/frames/
 video/train/prev/
 video/train/*.wav
 video/train/render_*.log
+video/train/sortie/

@@ -152,7 +152,7 @@ box(1.4,.8,.9,"#5a6e8a",8.5,.4,1.7,IN);
 // petite table près de la fenêtre
 box(1.6,.08,1,"#7a5236",-3,1.05,-1.6,IN);box(.1,1,.1,"#5a3a28",-3,.5,-1.6,IN);
 // plantes suspendues
-for(let i=0;i<6;i++){if(i===4)continue;const px=-10+i*4,pz=i%2?1.9:-1.9;box(.03,.6,.03,"#333",px,3.55,pz,IN,false);box(.45,.35,.45,"#b5603d",px,3.1,pz,IN);for(let k=0;k<7;k++){const l=box(.12,.55+rand()*.5,.12,rand()>.4?"#3f9a4f":"#6cc45e",px+(rand()-.5)*.5,2.8-rand()*.4,pz+(rand()-.5)*.5,IN,false);l.rotation.z=(rand()-.5)}}
+for(let i=0;i<6;i++){if(i===4||i===1)continue;const px=-10+i*4,pz=i%2?1.9:-1.9;box(.03,.6,.03,"#333",px,3.55,pz,IN,false);box(.45,.35,.45,"#b5603d",px,3.1,pz,IN);for(let k=0;k<7;k++){const l=box(.12,.55+rand()*.5,.12,rand()>.4?"#3f9a4f":"#6cc45e",px+(rand()-.5)*.5,2.8-rand()*.4,pz+(rand()-.5)*.5,IN,false);l.rotation.z=(rand()-.5)}}
 const laundry=new THREE.Group();IN.add(laundry);box(16,.02,.02,"#ddd",-2,3.4,0,laundry,false);const cloths=[];for(let i=0;i<5;i++)cloths.push(box(.8,.9,.03,["#e86a5a","#f3d56a","#7fb6e8","#f0f0f0","#9bd48a"][i],-8+i*2.6,2.95,0,laundry));
 // guirlandes
 const bc=["#ffd36e","#ff8f6e","#ffe9a8","#ff6fae","#8fe3ff"];
@@ -225,7 +225,7 @@ const elder3=character({skin:"#a8774f",shirt:"#3f5f7a",pants:"#3a3330",hair:"#bd
 const kid=character({skin:"#f3cfaa",shirt:"#ffd44a",pants:"#3a6fd0",hair:"#7a4a22",hairStyle:"cap",capColor:"#e8463a",shoes:"#fff",face:{mouth:"smile",eyeW:14,eyeH:18,blush:true},scale:.42});
 const kidA=character({skin:"#d9a77c",shirt:"#ff8fb1",pants:"#5a4a8a",hair:"#2a1a12",hairStyle:"tuft",face:{mouth:"open",eyeW:13,eyeH:17,blush:true},scale:.36});
 const kidB=character({skin:"#f1c7a0",shirt:"#8fe3ff",pants:"#3a5a3a",hair:"#c9803a",hairStyle:"spiky",face:{mouth:"smile",eyeW:13,eyeH:17},scale:.36});
-const baby=character({skin:"#f6d3b4",shirt:"#fff4c9",pants:"#fff4c9",hair:"#8a5a32",hairStyle:"tuft",face:{closed:true,mouth:"o",blush:true,eyeW:14},scale:.22});
+const baby=character({skin:"#f6d3b4",shirt:"#fff4c9",pants:"#fff4c9",hair:"#8a5a32",hairStyle:"tuft",face:{closed:true,mouth:"o",blush:true,eyeW:14},scale:.15});
 const CHARS=[hero,elise,elder2,elder3,kid,kidA,kidB,baby];
 const lantern=new THREE.Group();{box(.22,.3,.22,mat("#ffd58a",{emissive:"#ffae4a",emissiveIntensity:3}),0,0,0,lantern,false);box(.26,.05,.26,metal,0,.17,0,lantern);const L=new THREE.PointLight("#ffb86a",6,7,1.4);lantern.add(L);lantern.userData.L=L}
 hero.arms[1].add(lantern);lantern.position.set(0,-1.15*hero.s-.25,.15);lantern.visible=false;
@@ -272,14 +272,17 @@ function updateSand(t,center,mode){const p=sandGeo.attributes.position;for(let i
   else {x=center.x+(a-.5)*12;z=center.z+((b*12+t*9)%12)-6;y=center.y+(c-.5)*3+Math.sin(t*3+a*9)*.2}
   p.setXYZ(i,x,y,z)}p.needsUpdate=true}
 // mur de sable
-const sandWall=new THREE.Group();scene.add(sandWall);{const tex=canvasTex(512,256,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,"rgba(200,110,55,0)");gr.addColorStop(.25,"rgba(205,120,60,.85)");gr.addColorStop(1,"rgba(170,90,45,1)");g.fillStyle=gr;g.fillRect(0,0,w,h);for(let i=0;i<300;i++){g.fillStyle=`rgba(230,150,80,${hash(i)*.35})`;g.beginPath();g.arc(hash(i+1)*w,40+hash(i+2)*h,10+hash(i+3)*40,0,7);g.fill()}});
- for(let k=0;k<5;k++){const m=new THREE.Mesh(new THREE.PlaneGeometry(700,70),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,fog:false,opacity:.9-k*.1}));m.position.set(0,30,-k*6);sandWall.add(m)}}
+const sandWall=new THREE.Group();scene.add(sandWall);{const tex=canvasTex(1024,256,(g,w,h)=>{g.clearRect(0,0,w,h);for(let i=0;i<70;i++){const x=hash(i)*w,r=28+hash(i+1)*60,y=40+hash(i+2)*40;g.fillStyle=`rgb(${120+hash(i+3)*40|0},${62+hash(i+4)*25|0},${32+hash(i+5)*15|0})`;g.beginPath();g.arc(x,y+r*.4,r,0,7);g.fill()}
+  const gr=g.createLinearGradient(0,60,0,h);gr.addColorStop(0,"#8a4a26");gr.addColorStop(1,"#5a2e18");g.fillStyle=gr;g.fillRect(0,95,w,h);for(let i=0;i<500;i++){g.fillStyle=`rgba(210,130,70,${hash(i+9)*.25})`;g.beginPath();g.arc(hash(i+11)*w,90+hash(i+12)*h,4+hash(i+13)*18,0,7);g.fill()}});
+ tex.wrapS=THREE.RepeatWrapping;tex.repeat.set(3,1);
+ for(let k=0;k<4;k++){const m=new THREE.Mesh(new THREE.PlaneGeometry(900,46),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,fog:false,opacity:1-k*.18}));m.position.set(k*37,21-k*1.5,-k*5);sandWall.add(m)}}
 // pétale
 const petal=new THREE.Mesh(new THREE.CircleGeometry(.06,6),new THREE.MeshStandardMaterial({color:"#ff8fc0",emissive:"#ff6fae",emissiveIntensity:.5,side:THREE.DoubleSide}));petal.scale.set(1,.6,1);scene.add(petal);
 // lune
 const moon=new THREE.Mesh(new THREE.CircleGeometry(14,32),new THREE.MeshBasicMaterial({color:"#f4f1ff",fog:false}));scene.add(moon);
 
 const handProp=new THREE.Group();IN.add(handProp);{box(.32,.32,.9,mat("#f2f2ee"),0,0,-.5,handProp);box(.34,.12,.2,mat("#e07a3a"),0,.0,-.15,handProp);box(.28,.3,.3,mat("#f1c7a0"),0,0,.1,handProp);}
+const basket=new THREE.Group();IN.add(basket);basket.position.set(0,0,0);{box(1.1,.08,1.4,"#b98a4a",0,.04,0,basket);box(1.1,.35,.08,"#a8783c",0,.2,-.7,basket);box(1.1,.35,.08,"#a8783c",0,.2,.7,basket);box(.08,.35,1.4,"#a8783c",-.55,.2,0,basket);box(.08,.35,1.4,"#a8783c",.55,.2,0,basket);box(.95,.1,1.25,mat("#f3e6c8"),0,.12,0,basket)}
 /* ================= caméra & mise en scène ================= */
 const cam=new THREE.PerspectiveCamera(50,W/H,.03,1500);
 const toW=(x,y,z)=>train.localToWorld(V(x,y,z));
@@ -294,7 +297,7 @@ function decel(u,dur,xEnd,v0){const s=Math.min(u,dur);return xEnd-v0*(dur-s)*(du
 function sunFollow(){const tp=train.position;const d=skyU.sun.value;sun.position.set(tp.x+d.x*120,d.y*120+10,d.z*120);sun.target.position.set(tp.x,0,0)}
 const flash=document.getElementById("flash"),fade=document.getElementById("fade"),vote=document.getElementById("vote");
 
-function resetAll(){for(const C of CHARS){C.reset();}lantern.visible=false;handProp.visible=false;junk.visible=false;book.visible=false;shards.visible=false;sand.visible=false;sandWall.visible=false;petal.visible=false;moon.visible=false;
+function resetAll(){for(const C of CHARS){C.reset();}lantern.visible=false;handProp.visible=false;basket.visible=false;junk.visible=false;book.visible=false;shards.visible=false;sand.visible=false;sandWall.visible=false;petal.visible=false;moon.visible=false;
  eldersTable.visible=false;laundry.visible=false;masksWall.visible=true;if(shatterPane)shatterPane.visible=true;flash.style.opacity=0;fade.style.opacity=0;vote.style.opacity=0;lh.rotation.z=.25;coverPivot.rotation.z=0;hero.arms[1].rotation.set(0,0,0);}
 
 const SH={};
@@ -302,7 +305,7 @@ const SH={};
 SH["1"]=(u,t)=>{setEnv("dusk");trainAt(-90+t*16,t);camW([train.position.x+30-t*1.5,9-t*.4,30],[train.position.x-25,1.5,-2],42);fade.style.opacity=clamp(1-t/0.6)};
 /* 2 — on y naît, grandit, vieillit */
 SH["2"]=(u,t,d)=>{setEnv("dusk");laundry.visible=true;trainAt(-40+t*16,t);const k=Math.floor(u*3);
- if(k===0){put(baby,-6.3,2.93,1.75,0);baby.g.rotation.x=-Math.PI/2;baby.g.rotation.z=.2;baby.setFace("base");breathe(baby,t,3);camL([-4.9,3.25,.35],[-6.2,2.95,1.6],40)}
+ if(k===0){basket.visible=true;put(baby,0,.3,.42,0);baby.g.rotation.set(-Math.PI/2,0,0);baby.setFace("base");breathe(baby,t,3);laundry.visible=false;camL([.05,2.2,1.25],[0,.3,-.2],34)}
  else if(k===1){const lt=t-d/3;put(kidA,5-lt*3.2,0,-.2,-Math.PI/2);put(kidB,6.4-lt*3.2,0,.35,-Math.PI/2);walk(kidA,lt,.9,12);walk(kidB,lt+.3,.9,12);camL([-3.5,.9,.9],[3,.8,0],48)}
  else{put(elder2,3,.55,1.6,Math.PI);sitPose(elder2);elder2.setFace("sleep",{closed:true,mouth:"o"});elder2.head.rotation.z=.28;breathe(elder2,t,2);camL([1.5,1.75,-.3],[3,1.55,1.6],42)}};
 /* 3 — potager, eau, panneau */
@@ -324,8 +327,8 @@ SH["7"]=(u,t,d)=>{setEnv("night");moon.visible=true;moon.position.set(PATCH.x-14
 SH["8"]=(u,t)=>{setEnv("night");trainAt(PATCH.x-5.4+5.4-5.4+ (0),t,.2);train.position.x=PATCH.x-5.4;
  put(elise,5.4,0,-1.55,Math.PI);elise.arms[0].rotation.x=-1.45;elise.arms[0].rotation.z=.1;breathe(elise,t);camL([6.7,2.5,1.9-u*.4],[5.2,1.9,-2.5],48)};
 /* 9 — la tempête */
-SH["9"]=(u,t,d)=>{setEnv("dusk");scene.fog.color.set("#d08850");scene.fog.far=lerp(260,80,u);trainAt(-60+t*16,t);sandWall.visible=true;sandWall.position.set(train.position.x,0,lerp(-150,-12,ease(u)));
- sand.visible=u>.5;updateSand(t,V(train.position.x,1.5,-4),"wind");camW([train.position.x+14,3.2,24],[train.position.x-4,4,-30],50)};
+SH["9"]=(u,t,d)=>{setEnv("dusk");scene.fog.color.set("#d08850");scene.fog.far=lerp(260,80,u);trainAt(-60+t*16,t);sandWall.visible=true;sandWall.position.set(train.position.x,0,lerp(-170,-14,ease(u)));sandWall.children.forEach((m,k)=>m.material.map.offset.x=t*.05+k*.2);
+ sand.visible=u>.5;updateSand(t,V(train.position.x,1.5,-4),"wind");camW([train.position.x+16,2.6,26],[train.position.x-6,7,-30],58)};
 /* 10 — CRAC */
 SH["10"]=(u,t)=>{setEnv("storm");trainAt(0,t,3);put(hero,3.2,.55,-1.1,-Math.PI/2+.6);sitPose(hero);hero.setFace("shock",{white:true,brow:-.6,mouth:"O",pupil:.35});
  shatterPane.visible=false;shards.visible=true;const st=t*.35;for(const s of shardData){s.m.position.copy(s.p).addScaledVector(s.v,st);s.m.position.y-=2*st*st;s.m.rotation.set(s.r.x*st,s.r.y*st,s.r.z*st)}
@@ -370,8 +373,8 @@ SH["21"]=(u,t,d)=>{setEnv("night");moon.visible=true;moon.position.set(PATCH.x+1
  else{const lt=t-d*.48;put(elise,5.4,0,-1.55,Math.PI);elise.arms[1].rotation.x=-lerp(0,2.2,ease(clamp(lt/1.4)));elise.setFace("soft",{mouth:"smile",tear:true});
   camW([train.position.x+5.2,2.0,-7.2],[train.position.x+5.4,2.25,-2.5],34)}};
 /* 22 — j'ai compris */
-SH["22"]=(u,t)=>{setEnv("night");trainAt(PATCH.x-5.4,t,.1);const z=lerp(-1.4,-.15,ease(clamp(u*1.6)));put(hero,5.0,0,z,Math.PI);hero.setFace("realize",{white:true,brow:-.6,mouth:"o",pupil:.32});breathe(hero,t,3);
- camL([5.6,2.45,-2.25],[5.0,2.35,z],lerp(40,46,u))};
+SH["22"]=(u,t)=>{setEnv("night");trainAt(PATCH.x-5.4,t,.1);const z=lerp(-.55,.25,ease(clamp(u*1.6)));put(hero,5.0,0,z,Math.PI);hero.setFace("realize",{white:true,brow:-.6,mouth:"o",pupil:.32});breathe(hero,t,3);
+ camL([5.6,2.45,-2.25],[5.0,2.35,z],lerp(50,56,u))};
 /* 23 — la porte */
 SH["23"]=(u,t)=>{setEnv("night");trainAt(PATCH.x+20+t*4,t,.5);camL([6.6+u*1.4,2.4,-1.6+u*.3],[11.8,1.95,.2],52-u*6)};
 /* 24 — la main sur le levier */
