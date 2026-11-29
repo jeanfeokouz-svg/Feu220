@@ -1,125 +1,129 @@
 # DERNIER TRAIN
 
-Thriller vertical (9:16) · 2 parties de 60 s + 2 fins de 25 s (on publie celle que le public choisit)
-Style : stickmen en traits blancs sur fond sombre, une seule couleur d'accent (bleu gyrophare). Les souvenirs sont en traits plus fins, sur fond sépia.
+Thriller d'action vertical (9:16) · 2 parties de 60 s + 2 fins de 25 s (on publie celle que le public choisit)
+Style : stickmen en traits blancs sur fond sombre, une seule couleur d'accent (rouge signal). En haut de l'écran, pendant toute l'histoire : un compteur de vitesse et une barre qui montre le train avancer vers l'aiguillage.
 
 ## L'idée en une phrase
 
-Léo retrouve dans le dernier train son grand frère, disparu depuis trois ans. Sami est recherché par la police, qui monte à bord. Le policier demande à Léo : « Vous connaissez cet homme ? »
+Le dernier train de la nuit n'a plus de freins. Léo, un simple passager, est le seul à atteindre la cabine. À la radio, l'aiguilleur ne voit pas la voie : il a besoin de lui pour décider où envoyer le train.
 
-## Pourquoi la décision est vraie
+## La décision
 
-Personne ne sait ce qui s'est passé ce soir, et le spectateur non plus. Il voit deux versions de la même bagarre, et elles se contredisent :
-- **Version de Sami** : son patron ne le payait plus depuis six mois. Ce soir, Sami est allé réclamer son argent. Le patron l'a frappé le premier. Sami a pris seulement ce qu'on lui devait : 2 400 €, en liquide.
-- **Version de la police** : Sami a frappé un homme dans son restaurant et a vidé la caisse. L'homme est à l'hôpital.
+Droit devant : 6 ouvriers travaillent sur la voie. Ils ont peut-être entendu l'alerte, peut-être pas.
+À droite : une voie de garage qui finit sur un butoir. À 90 km/h, avec 40 passagers à bord, personne ne sait si le train tiendra.
 
-Les deux sont possibles. Sami a la lèvre fendue (il a été frappé) et la main bandée (il a frappé). Il n'y a pas de bonne réponse : c'est ce qui fera commenter.
+Léo doit répondre à une seule question : « Je bascule ou pas ? » Il est lui-même dans le train.
 
 ## Personnages
 
 | Stickman | Signe distinctif | Voix |
 |---|---|---|
-| Léo, 19 ans | capuche, sac à dos | voix off, jeune, posée |
-| Sami, 25 ans | bonnet, main bandée, lèvre fendue | grave, fatiguée |
-| Le policier | casquette, lampe torche | neutre, lent |
+| Léo, 19 ans | capuche, écouteurs | voix off, jeune, essoufflée dans l'action |
+| L'homme en costume | cravate, mallette | passager qui panique, crie |
+| Le conducteur | gilet orange | inconscient |
+| L'aiguilleur | voix à la radio seulement | calme, puis de moins en moins |
 
 Légende : **VISUEL** = ce que font les stickmen · **VO** = voix off de Léo · **DIALOGUE** = autre voix · **ÉCRAN** = texte incrusté · **SON** = bruitages.
 
 ---
 
-## PARTIE 1 — Le frère (≈ 60 s)
+## PARTIE 1 — Plus de freins (≈ 60 s)
 
 **0:00–0:04 · Accroche**
-- VISUEL : wagon de nuit presque vide. Léo assis, sac sur les genoux. Une silhouette en bonnet s'assoit en face de lui.
-- VO : « Mon frère a disparu il y a trois ans. Ce soir, il s'est assis en face de moi. »
-- SON : rails réguliers, néon qui grésille.
+- VISUEL : le train de nuit vu de l'extérieur, qui passe une gare à toute vitesse. Les stickmen sur le quai reculent, leurs vêtements soufflés par l'air.
+- ÉCRAN : « 23 h 52. Le dernier train ne s'est pas arrêté. »
+- SON : sifflement violent, rails qui hurlent.
 
-**0:04–0:14**
-- VISUEL : Sami relève la tête. Lèvre fendue. Il cache sa main bandée sous sa veste.
-- DIALOGUE (Sami) : « Salut, Léo. »
-- VO : « Pas de “désolé”. Pas de “tu m'as manqué”. Juste “salut”, comme s'il était parti hier. »
+**0:04–0:12**
+- VISUEL : dans le wagon, Léo retire un écouteur. Le compteur en haut de l'écran grimpe : 92… 97… 103 km/h. Les sacs glissent des porte-bagages.
+- VO : « J'ai compris que quelque chose n'allait pas quand ma canette a traversé le wagon toute seule. »
+- SON : canette qui roule, vibrations qui montent.
 
-**0:14–0:26 · Souvenir**
-- VISUEL (sépia) : deux petits stickmen, un grand et un petit, sur un vélo. Le grand pédale, le petit est assis derrière et rit. Puis le grand stickman qui ferme une porte avec un sac, la nuit. Le petit derrière la fenêtre.
-- VO : « Quand j'avais huit ans, il m'emmenait partout. Quand j'en avais seize, il est parti sans rien dire. Maman a mis deux ans à arrêter de mettre son assiette. »
-- SON : rires d'enfants qui s'éteignent, porte qui claque.
+**0:12–0:22**
+- VISUEL : l'homme en costume se lève, tire la poignée du signal d'alarme. Une sonnerie hurle. Le train ne ralentit pas. Il tire encore, encore.
+- DIALOGUE (l'homme) : « Ça marche pas ! Pourquoi ça marche pas ?! »
+- SON : sonnerie stridente, puis plus rien qu'elle et les rails.
 
-**0:26–0:40**
-- VISUEL : retour au train. Sami pose un sac de sport sur le siège, se penche vers Léo.
-- DIALOGUE (Sami) : « J'ai besoin que tu me rendes un service. Un seul. Garde ce sac jusqu'à la prochaine gare. Ne l'ouvre pas. »
-- VISUEL : Léo regarde le sac, puis Sami. Il hésite, puis glisse le sac dans son propre sac à dos.
-- VO : « Je n'ai pas posé de question. Je ne sais toujours pas pourquoi. »
+**0:22–0:38 · La course**
+- VISUEL : Léo se met à courir vers l'avant. Il saute par-dessus un sac, se rattrape à une barre dans un virage, est projeté contre une vitre, repart. Il traverse un soufflet entre deux wagons qui se tord dans la courbe. Les portes automatiques s'ouvrent trop lentement : il passe de profil.
+- VO : « Trois wagons. Je n'ai jamais couru aussi vite de ma vie. »
+- SON : pas qui martèlent, respiration, portes pneumatiques, choc contre la vitre.
 
-**0:40–0:52**
-- VISUEL : l'interphone grésille. Les stickmen lèvent la tête. Par la fenêtre, sur le quai qui approche, des lumières bleues tournent.
-- DIALOGUE (annonce) : « Mesdames et messieurs, en raison d'un contrôle de police, le train marquera un arrêt prolongé en gare de Vernay. »
-- SON : gyrophares au loin, freins qui commencent à crisser.
+**0:38–0:50**
+- VISUEL : la porte de la cabine, verrouillée. Léo cogne, crie. Il arrache l'extincteur du mur et frappe la vitre de la porte : une fois, deux fois, la vitre éclate. Il passe le bras, ouvre de l'intérieur.
+- SON : coups métalliques, verre qui éclate.
 
-**0:52–1:00 · Fin de la partie 1**
-- VISUEL : gros plan sur Sami qui ferme les yeux.
-- DIALOGUE (Sami) : « Ils cherchent quelqu'un qui me ressemble beaucoup. »
-- ÉCRAN : « Partie 2 → ce qu'il y a dans le sac »
+**0:50–1:00 · Fin de la partie 1**
+- VISUEL : la cabine. Le conducteur est affalé sur le pupitre. Tous les voyants sont rouges. La radio grésille.
+- DIALOGUE (radio, l'aiguilleur) : « …train 4417, répondez ! Il y a quelqu'un ? Répondez ! »
+- ÉCRAN : « Partie 2 → la question »
+- SON : alarmes de la cabine, grésillement radio.
 
 ---
 
-## PARTIE 2 — Deux versions (≈ 60 s)
+## PARTIE 2 — La question (≈ 60 s)
 
-**0:00–0:06 · Accroche**
-- VISUEL : le train arrêté. Lumières bleues qui balaient le wagon à travers les vitres.
-- VO : « Il nous restait trois minutes avant qu'ils montent. Il m'a tout raconté en deux. »
-- SON : moteur coupé, silence, gyrophares.
+**0:00–0:08 · Accroche**
+- VISUEL : Léo attrape le combiné radio. Ses mains tremblent.
+- DIALOGUE (Léo) : « Je suis là ! Je suis un passager ! Le conducteur est inconscient, le train ne freine plus ! »
+- ÉCRAN : compteur « 108 km/h ».
 
-**0:06–0:22 · La version de Sami**
-- VISUEL (souvenir, traits fins) : un restaurant. Un stickman gros et large, le patron, derrière une caisse. Sami tend la main. Le patron le pousse, le frappe : Sami recule, lèvre ouverte. Sami frappe à son tour. Le patron tombe contre le comptoir. Sami ouvre la caisse et compte des billets.
-- DIALOGUE (Sami) : « Six mois sans salaire, Léo. Six mois. Ce soir, il m'a frappé en premier. J'ai pris ce qu'il me devait. Deux mille quatre cents. Pas un euro de plus. »
-- SON : coup sourd, chaise qui tombe, billets qu'on compte.
+**0:08–0:20**
+- VISUEL : Léo tire la manette de frein, appuie sur tous les boutons rouges. Rien. Il secoue le conducteur, qui ne réagit pas.
+- DIALOGUE (l'aiguilleur) : « Ne touchez plus à rien. Les freins sont hors service, je ne peux pas l'arrêter d'ici. Écoutez-moi bien. »
+- SON : clics inutiles, alarme continue.
 
-**0:22–0:30**
-- VISUEL : Léo ouvre son sac à dos, entrouvre le sac de sport. Des billets en liasses.
-- VO : « J'ai ouvert le sac. Je n'aurais pas dû. »
+**0:20–0:34 · Les deux voies**
+- VISUEL : vue depuis le pare-brise. Au loin, dans la nuit, un point de lumière qui grandit : des lampes frontales sur la voie. La barre en haut de l'écran montre l'aiguillage qui approche.
+- DIALOGUE (l'aiguilleur) : « Dans deux kilomètres, il y a un aiguillage. Tout droit : une équipe de six ouvriers. Je les ai appelés, je ne sais pas s'ils ont entendu. À droite : une voie de garage. Elle finit sur un butoir. À cette vitesse, je ne sais pas si le train tiendra. »
+- VISUEL (flash, une seconde chacun) : six petits stickmen avec des casques et des lampes, qui travaillent, dos au train. Puis les passagers dans les wagons derrière, accrochés aux sièges.
 
-**0:30–0:44 · La version de la police**
-- VISUEL : la porte du wagon s'ouvre. Le policier entre, lampe torche en main. Il avance lentement entre les sièges. Il s'arrête à côté d'eux.
-- DIALOGUE (policier) : « Un homme a été agressé ce soir dans son restaurant. La caisse a été vidée. Il est à l'hôpital. On cherche un homme jeune, bonnet noir, blessé à la main. »
-- VISUEL (flash, une seconde) : la même scène du restaurant, mais rejouée autrement : c'est Sami qui frappe en premier.
-- SON : pas lourds, cliquetis de la lampe.
+**0:34–0:46**
+- VISUEL : l'homme en costume arrive dans la cabine, voit la situation, attrape Léo par le col.
+- DIALOGUE (l'homme) : « Tu laisses le train tout droit ! Tu m'entends ?! On est quarante, ici ! »
+- VISUEL : Léo le repousse contre la paroi.
+- VO : « Il avait peut-être raison. Les ouvriers aussi avaient des gens qui les attendaient. »
+- SON : choc contre la paroi, cri.
 
-**0:44–0:54**
-- VISUEL : la lampe éclaire la main bandée de Sami, puis le sac à dos de Léo, puis le visage de Léo.
-- DIALOGUE (policier) : « Vous voyagez ensemble ? Vous connaissez cet homme ? »
-- VISUEL : Sami ne regarde pas Léo. Il regarde la fenêtre.
-- VO : « Il ne m'a rien demandé. Pas un regard. Il m'a laissé choisir. »
+**0:46–0:54**
+- VISUEL : le pare-brise. Les lampes frontales se rapprochent vite. On distingue maintenant les silhouettes. Une seule lève la tête.
+- DIALOGUE (l'aiguilleur, la voix qui casse) : « Je ne vois rien d'ici. C'est vous qui voyez. Je bascule ou pas ? Dix secondes. »
+- ÉCRAN : compte à rebours « 10 ».
 
 **0:54–1:00 · La décision**
-- VISUEL : écran coupé en deux. À gauche, Léo qui regarde Sami. À droite, Léo qui regarde le policier.
-- ÉCRAN : « A : “Oui. C'est mon frère.” · B : “Non. Je ne le connais pas.” · Qu'est-ce que tu fais ? Commente A ou B »
-- SON : un seul battement de cœur, puis silence.
+- VISUEL : écran coupé en deux. À gauche, la voie droite avec les lampes frontales. À droite, la voie de garage qui finit dans le noir.
+- ÉCRAN : « A : “Basculez !” (voie de garage) · B : “Ne touchez à rien !” (tout droit) · Qu'est-ce que tu dis ? Commente A ou B »
+- SON : battement de cœur, compte à rebours qui bipe.
 
 ---
 
-## FIN A — « Oui. C'est mon frère. » (≈ 25 s)
+## FIN A — « Basculez ! » (≈ 25 s)
 
-- VISUEL : Léo se lève et tend son sac à dos au policier. Sami ferme les yeux, puis se lève à son tour et tend les poignets.
-- DIALOGUE (Sami, à voix basse) : « T'as bien fait. »
-- VO : « Il a dit que j'avais bien fait. Je ne sais toujours pas s'il le pensait. »
-- VISUEL : un tribunal en quelques traits. Une vidéo de caméra de surveillance projetée : on n'y voit que la fin de la bagarre.
-- VO : « Au procès, la caméra n'a filmé que la fin. On n'a jamais su qui avait frappé en premier. Il a pris huit mois. Il m'écrit tous les dimanches. Je réponds une fois sur deux. »
-- ÉCRAN : « Il sort en juin. Il a demandé si je viendrais le chercher. »
+- VISUEL : le train prend l'aiguillage à droite dans une gerbe d'étincelles. Il penche. Le butoir arrive. Choc. Écran blanc.
+- SON : métal qui se tord, puis un long silence. Une sirène très loin.
+- VISUEL : au petit matin, le train couché sur le côté dans le ballast. Des stickmen secouristes, des couvertures de survie dorées.
+- VO : « Le train s'est couché sur le flanc. Vingt-deux blessés. Une passagère n'a plus jamais remarché. »
+- VISUEL : sur un talus, six ouvriers casqués regardent la scène en silence.
+- VO : « Les six ouvriers sont venus me voir à l'hôpital. Ils n'ont rien dit. L'un d'eux m'a serré la main très longtemps. »
+- ÉCRAN : « Il pense à elle tous les jours. »
 
-## FIN B — « Non. Je ne le connais pas. » (≈ 25 s)
+## FIN B — « Ne touchez à rien ! » (≈ 25 s)
 
-- VISUEL : Léo regarde le policier droit dans les yeux. Le policier hésite, puis passe au wagon suivant. Le train repart.
-- VO : « J'ai menti à un policier pour un frère qui m'avait abandonné. Je l'ai fait en une seconde. »
-- VISUEL : gare suivante. Sami descend avec le sac de sport. Sur le quai, il se retourne, lève la main bandée. Puis il disparaît.
-- VO : « Il m'a dit qu'il donnerait de ses nouvelles. Ça fait un an. »
-- VISUEL : écran de téléphone, un message d'un numéro inconnu : une photo de leur mère, souriante, avec un bouquet de fleurs. Pas de texte.
-- ÉCRAN : « L'homme du restaurant est sorti de l'hôpital. La plainte est toujours ouverte. »
+- VISUEL : le train file tout droit. Les lampes frontales s'écartent de la voie en courant, au dernier moment. Cinq silhouettes sautent sur le talus. Une sixième reste un instant figée.
+- SON : klaxon du train, cris, puis le bruit sourd d'une machine de chantier percutée. Le train ralentit enfin contre les engins et s'arrête.
+- VISUEL : les passagers sortent, sonnés, debout. L'homme en costume pleure sur le quai.
+- VO : « Le train s'est arrêté contre une pelleteuse. Personne n'a été blessé à bord. »
+- VISUEL : un casque de chantier posé dans l'herbe, sa lampe encore allumée.
+- VO : « Le sixième ouvrier avait vingt-trois ans. Il avait gardé ses écouteurs pour travailler. Il n'a pas entendu l'alerte. »
+- ÉCRAN : « Léo n'écoute plus jamais de musique dans le train. »
 
 ---
 
 ## Notes de production
 
-- Voix off : 110 à 130 mots par partie, pour tenir en 60 s.
-- Les deux versions de la bagarre sont le cœur visuel de l'histoire : la même scène, deux fois, avec un seul changement (qui frappe en premier). C'est là qu'il faut soigner l'animation.
+- Voix off et dialogues : 110 à 130 mots par partie, pour tenir en 60 s.
+- Les scènes d'action à soigner en priorité : la course dans les wagons (partie 1) et la bousculade dans la cabine (partie 2). Ce sont elles qui gardent le spectateur.
+- Le compteur de vitesse et la barre de progression restent visibles en permanence : ils créent la tension même dans les plans calmes.
 - Les deux fins sont produites à l'avance. On publie celle qui gagne le vote, et l'autre peut sortir plus tard (« et si Léo avait dit l'inverse ? »).
-- Rien ne doit indiquer au spectateur quelle est la bonne réponse : ni musique triste sur une option, ni punition dans une des fins.
+- Aucune fin n'est « la bonne » : chacune coûte une vie brisée. Le choix doit rester vraiment difficile.
+- Le détail des écouteurs relie la fin B au début (Léo retire un écouteur à 0:04) : c'est volontaire.
