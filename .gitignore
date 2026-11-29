@@ -8,3 +8,4 @@ video/train/sortie/
 video/train/voix/ancien/
 video/train/voix_qwen/*.wav
 video/train/voix_qwen/l.txt
+video/train/voix_qwen/*.log
