@@ -105,14 +105,19 @@ add(PD,riser(st('10')-st('9')),st('9'),.25);add(PD,riser(st('25')-st('20')),st('
 # boum au CRAC et au vote
 x=tt(1.5);boom=np.sin(2*np.pi*40*x)*np.exp(-x/.5);add(K,boom,st('10'),1.2);add(K,boom,st('25'),1.0)
 music=lp(K,4000)*.9+SN*.5+HH*.35+BS*.6+AR*.35+lp(PD,2500)*.22
+import os
+if os.path.exists('musique_ref.wav') and os.environ.get('MUSIQUE','ref')=='ref':
+    raw=subprocess.run(['ffmpeg','-v','error','-i','musique_ref.wav','-f','s16le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout
+    r=np.frombuffer(raw,dtype=np.int16).astype(np.float64)/32768; music=np.zeros(N); n=min(N,len(r)); music[:n]=r[:n]
+    music*=np.clip((TOT-T)/1.0,0,1)
 music=music/np.abs(music).max()
-mlev=env([(0,.0),(.3,.85),(st('9'),.85),(st('15'),.9),(st('15')+.3,.7),(st('20'),.75),(st('25'),1),(TOT,1)])
+mlev=1 if os.environ.get('MUSIQUE','ref')=='ref' else env([(0,.0),(.3,.85),(st('9'),.85),(st('15'),.9),(st('15')+.3,.7),(st('20'),.75),(st('25'),1),(TOT,1)])
 music*=mlev
 # ================= VOIX =================
 voice=np.zeros(N)
 for s in TL['shots']:
     if not s['audio']:continue
-    raw=subprocess.run(['ffmpeg','-v','error','-i',f"voix/{s['id']}.mp3",'-f','s16le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout
+    raw=subprocess.run(['ffmpeg','-v','error','-i',s.get('file') or f"voix/{s['id']}.mp3",'-f','s16le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout
     x=np.frombuffer(raw,dtype=np.int16).astype(np.float64)/32768;add(voice,x[int(s['head']*SR):],s['start'])
 ve=lp(np.abs(voice),5);ve/=ve.max()+1e-9;duck=1-0.55*np.clip(ve*3,0,1)
 def save(name,x):
