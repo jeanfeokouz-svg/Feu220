@@ -1,6 +1,6 @@
 # LE TRAIN QUI NE S'ARRÊTE JAMAIS
 
-Vidéo verticale (9:16) · partie principale ≈ 2 min, terminée par un vote · 2 fins de ≈ 40 s (on publie celle que le public choisit)
+Vidéo verticale (9:16) · partie principale ≈ 2 min, terminée par un vote · 2 fins de ≈ 55 s (on publie celle que le public choisit)
 Format calqué sur la référence : un seul narrateur, le héros, à la première personne. Sous-titres mot par mot au centre de l'écran. Un plan toutes les 2 à 4 secondes.
 Style : la planche validée (personnages en blocs, lumière de fin de journée, wagon chaleureux).
 
@@ -65,7 +65,7 @@ Style : la planche validée (personnages en blocs, lumière de fin de journée, 
 
 ---
 
-## FIN A — J'ouvre la porte (≈ 40 s)
+## FIN A — J'ouvre la porte (≈ 55 s)
 
 | # | Voix off | Visuel |
 |---|---|---|
@@ -80,7 +80,7 @@ Style : la planche validée (personnages en blocs, lumière de fin de journée, 
 | A9 | Derrière nous, les autres anciens ont refermé la porte. Le train est reparti sans nous. | Le train s'éloigne dans la nuit, ses fenêtres allumées. Le héros le regarde partir. |
 | A10 | Les anciens disaient que dehors, l'air brûle les poumons. Ce qui brûle, c'est de regarder partir ceux qu'on aime. | Dernier plan : le héros, Élise et Rose dans l'herbe, le train devient un point lumineux. |
 
-## FIN B — Je garde le secret (≈ 40 s)
+## FIN B — Je garde le secret (≈ 55 s)
 
 | # | Voix off | Visuel |
 |---|---|---|
@@ -98,7 +98,7 @@ Style : la planche validée (personnages en blocs, lumière de fin de journée, 
 
 ## Notes de production
 
-- **Durée** : la partie principale compte environ 330 mots, soit un peu plus de 2 min à débit calme. Les fins comptent chacune 110 à 130 mots, soit 40 à 45 s.
+- **Durée** : la partie principale compte environ 330 mots, soit un peu plus de 2 min à débit calme. Les fins comptent chacune environ 140 mots, soit environ 55 s.
 - **Musique** (à choisir dans la bibliothèque TikTok au moment de publier) : piano ou cordes calmes et mystérieux, qui montent doucement à partir du plan 16 (le dernier wagon). Coupure nette au plan 10 (CRAC) et au plan 25 (le vote).
 - **Bruitages** : roulement régulier du train en fond (il ralentit aux plans 7 et 20), vent et sable au plan 9, verre qui éclate au plan 10, souffle du héros aux plans 12 et 13, page qu'on tourne au plan 17, métal qui grince au plan 23.
 - **Les deux fins** sont produites à l'avance. On publie celle qui gagne le vote, et l'autre peut sortir plus tard (« et si j'avais fait l'autre choix ? »).
