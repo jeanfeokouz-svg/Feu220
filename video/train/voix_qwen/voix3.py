@@ -27,5 +27,5 @@ for i in ids:
     for a,b in FIX:t=t.replace(a,b)
     torch.manual_seed(seed); t0=time.time()
     w,sr=m.generate_voice_design(text=t,language="French",instruct=BASE+JEU[i])
-    sf.write(f"x_{i}.wav",w[0],sr);print(i,seed,round(time.time()-t0),'s',round(len(w[0])/sr,1),flush=True)
+    sf.write(f"x_{i}.wav" if seed==7 else f"x_{i}_s{seed}.wav",w[0],sr);print(i,seed,round(time.time()-t0),'s',round(len(w[0])/sr,1),flush=True)
 print('FINI')

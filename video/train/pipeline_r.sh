@@ -7,7 +7,7 @@ python3 -I -c "
 import soundfile as sf,numpy as np,librosa
 for i in ['10','12','13','1','4','7','15','16','17','18','19','20','21','22','23','24']:
     a,sr=sf.read(f'voix_qwen/x_{i}.wav');a=librosa.resample(a.astype(np.float32),orig_sr=sr,target_sr=16000)
-    f0,v,_=librosa.pyin(a,fmin=60,fmax=400,sr=16000,frame_length=1024);print('F0',i,round(float(np.nanmedian(f0[v]))))
+    f0,v,_=librosa.pyin(a,fmin=60,fmax=400,sr=16000,frame_length=1024);print("F0",i,round(float(np.nanmedian(f0[v]))) if v.any() else "-")
 " 2>/dev/null
 python3 -I build_voice3.py 2>&1 | grep -vi warn
 python3 subs.py && python3 audio_r.py
