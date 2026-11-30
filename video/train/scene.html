@@ -377,7 +377,7 @@ SH["21"]=(u,t,d)=>{setEnv("night");moon.visible=true;moon.position.set(PATCH.x+1
 SH["22"]=(u,t)=>{setEnv("night");trainAt(PATCH.x-5.4,t,.1);const z=lerp(-.55,.25,ease(clamp(u*1.6)));put(hero,5.0,0,z,Math.PI);hero.setFace("realize",{white:true,brow:-.6,mouth:"o",pupil:.32});breathe(hero,t,3);
  camL([5.6,2.45,-2.25],[5.0,2.35,z],lerp(50,56,u))};
 /* 23 — la porte */
-SH["23"]=(u,t)=>{setEnv("night");trainAt(PATCH.x+20+t*4,t,.5);camL([6.6+u*1.4,2.4,-1.6+u*.3],[11.8,1.95,.2],52-u*6)};
+SH["23"]=(u,t)=>{setEnv("night");trainAt(PATCH.x+20+t*4,t,.5);camL([6.6+u*1.4,2.4,-.7+u*.3],[11.8,1.95,.2],50-u*6)};
 /* 24 — la main sur le levier */
 SH["24"]=(u,t)=>{setEnv("night");trainAt(PATCH.x+30+t*4,t,.5);handProp.visible=t>.3;const r=ease(clamp(u*1.4));handProp.position.set(lerp(10.9,11.42,r),lerp(1.15,2.02,r),lerp(-.1,.62,r));handProp.lookAt(toW(12,2.1,.75));
  camL([10.0,2.25,-1.0],[11.7,1.95,.5],42)};
@@ -389,7 +389,7 @@ const composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scen
 const bloom=new UnrealBloomPass(new THREE.Vector2(W,H),.32,.5,.92);composer.addPass(bloom);composer.addPass(new OutputPass());
 function shotAt(t){let s=TL.shots[0];for(const x of TL.shots)if(t>=x.start)s=x;return s}
 window.TOTAL=TL.total;
-const NOCUT=new Set(["2","3","10","21","25","18","20"]);const CUT=1.6;
+const NOCUT=new Set(["2","3","10","21","25","18","20","23"]);const CUT=1.6;
 function rhythm(id,lt,dur,t){
   if(!NOCUT.has(id)&&dur>CUT*1.35){const k=Math.floor(lt/CUT);const v=k%3;const dir=(hash(+id*7+k)>.5?1:-1);
     if(v===1){cam.fov*=0.9}
