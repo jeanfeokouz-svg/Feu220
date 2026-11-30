@@ -15,3 +15,5 @@ video/train/frames_r/
 video/train/remix_*.wav
 video/train/voix_qwen/*.mp3
 video/train/voix_qwen/*.txt
+video/train/frames3/
+video/train/timeline_v1.json

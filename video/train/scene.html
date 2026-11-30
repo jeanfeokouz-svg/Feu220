@@ -333,7 +333,7 @@ SH["9"]=(u,t,d)=>{setEnv("dusk");scene.fog.color.set("#d08850");scene.fog.far=le
 /* 10 — CRAC */
 SH["10"]=(u,t)=>{setEnv("storm");trainAt(0,t,3);put(hero,3.2,.55,-1.1,-Math.PI/2+.6);sitPose(hero);hero.setFace("shock",{white:true,brow:-.6,mouth:"O",pupil:.35});
  shatterPane.visible=false;shards.visible=true;const st=t*.35;for(const s of shardData){s.m.position.copy(s.p).addScaledVector(s.v,st);s.m.position.y-=2*st*st;s.m.rotation.set(s.r.x*st,s.r.y*st,s.r.z*st)}
- sand.visible=true;updateSand(t,toW(1.8,2,-1),"wind");flash.style.opacity=clamp(1-t/.25)*.9;camL([.4,1.9,.6],[2.3,2.05,-2.3],52)};
+ sand.visible=true;updateSand(t,toW(1.8,2,-1),"wind");camL([.4,1.9,.6],[2.3,2.05,-2.3],52)};
 /* 11 — panique */
 SH["11"]=(u,t)=>{setEnv("storm");trainAt(0,t,3);shatterPane.visible=false;
  put(hero,2.6,0,-.4,.97);hero.setFace("frozen",{white:true,brow:-.7,mouth:"o",pupil:.32});
