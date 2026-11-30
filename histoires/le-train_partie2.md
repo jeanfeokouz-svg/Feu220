@@ -4,33 +4,29 @@ Vidéo verticale 9:16 · **cible : 50 à 55 s** (la partie 1 durait 1 min 29) ·
 
 ---
 
-## 1. Pourquoi la partie 1 a fait 240 vues
+## 1. Les statistiques de la partie 1 (relevées le 30 nov.)
 
-240 vues, c'est le **premier lot de test** que TikTok montre à presque toute nouvelle vidéo. Il ne l'a pas poussée plus loin, ce qui veut dire en général que trop de gens ont glissé avant la fin, ou dès les premières secondes.
+| Indicateur | Valeur |
+|---|---|
+| Vues | 261 (95 % « Pour toi ») |
+| Encore là après 1 s | **62 %** (38 % partent dès la première seconde) |
+| Temps moyen | 19,3 s sur 1 min 29 (22 %) |
+| Ont tout regardé | **2 %** |
+| J'aime / commentaires / partages / favoris | 21 (8 %) / **0** / 1 / 3 |
 
-**Ce que je ne sais pas** : je n'ai pas tes statistiques. Avant de produire, regarde dans TikTok (vidéo → « … » → Analyses) :
-- **temps de visionnage moyen** et **% de personnes qui ont regardé la vidéo en entier** ;
-- **la courbe de rétention** : à quelle seconde elle s'effondre ;
-- **la provenance des vues** (« Pour toi » ou profil).
+**Lecture** :
+- **Le problème est la première seconde** : plan large et calme, un mot isolé (« n'est ») au milieu d'une phrase.
+- **L'histoire tient** : après la chute, la courbe reste plate autour de 20 % jusqu'à la fin, et 8 % de « j'aime ».
+- **0 commentaire, donc pas de vote** : presque personne n'arrivait à l'écran de vote. **Ne pas écrire « vous avez voté A » à l'écran.**
 
-Envoie-moi ces chiffres, ou une capture d'écran : ils diront lequel des problèmes ci-dessous est le vrai.
-
-**Causes probables, par ordre d'importance :**
-1. **L'accroche.** La première image était un plan large et calme du train, sur une phrase d'exposition. Rien ne se passe dans les 2 premières secondes, et c'est là que la majorité des gens décident de glisser.
-2. **La durée.** 1 min 29 pour un compte sans abonnés, c'est long : le % de visionnage complet chute mécaniquement.
-3. **L'image.** Des personnages raides et des plans fixes : le rythme repose uniquement sur les coupes.
-4. **Le vote** n'arrivait qu'à la toute fin, alors que la plupart des gens n'y sont jamais arrivés.
-
-**Problème propre à la partie 2** : presque personne n'a vu la partie 1. **La partie 2 doit donc se comprendre toute seule**, d'où le résumé de 5 secondes au début.
-
----
+**Avant la partie 2** : republier la partie 1 remontée, avec une ouverture choc (vitre qui explose), un texte fixe dès la première image, le vote annoncé dès le début, et une durée de 55-60 s.
 
 ## 2. Ce qui change pour la rétention
 
 | Règle | Partie 1 | Partie 2 |
 |---|---|---|
 | Première image | plan large calme | **action** : la porte explose, le vent, la lumière |
-| Texte fixe en haut (0 à 3 s) | aucun | **« PARTIE 2 · vous avez voté A »** |
+| Texte fixe en haut (0 à 3 s) | aucun | **« PARTIE 2 »** |
 | Première phrase | exposition | **une question sans réponse** (« quelqu'un m'attendait depuis 40 ans ») |
 | Contexte | — | **résumé de 5 s** pour ceux qui n'ont pas vu la partie 1 |
 | Durée | 1 min 29 | **50 à 55 s** |
@@ -54,7 +50,7 @@ Envoie-moi ces chiffres, ou une capture d'écran : ils diront lequel des problè
 
 | # | Voix off (le héros) | Visuel | Durée |
 |---|---|---|---|
-| 1 | J'ai ouvert la porte qu'on n'ouvre jamais. | **Gros plan du levier qui bascule**, étincelles, la porte s'ouvre d'un coup, le vent et la lumière de la lune envahissent le cadre. Texte fixe en haut : « PARTIE 2 · vous avez voté A ». | 2,3 s |
+| 1 | J'ai ouvert la porte qu'on n'ouvre jamais. | **Gros plan du levier qui bascule**, étincelles, la porte s'ouvre d'un coup, le vent et la lumière de la lune envahissent le cadre. Texte fixe en haut : « PARTIE 2 ». | 2,3 s |
 | 2 | Et dehors, quelqu'un m'attendait depuis quarante ans. | Contre-jour : une silhouette immobile au milieu des herbes, face au train. | 2,6 s |
 | 3 | Dans mon train, personne n'était jamais descendu. On disait que dehors, l'air brûlait. C'était faux. | **Résumé éclair**, 4 plans de 1,2 s : le train dans le désert, les masques au mur, le héros qui respire dans la tempête, l'enfant au ballon. | 5,2 s |
 | 4 | Le vent a envahi le wagon. Les anciens hurlaient derrière leurs masques. | Le linge s'envole, les anciens plaquent leurs masques, une lanterne se balance. | 3,6 s |
@@ -90,7 +86,7 @@ Envoie-moi ces chiffres, ou une capture d'écran : ils diront lequel des problè
 ### Claude Code, la production (≈ 1 h 30 de calcul)
 Dans une session sur le dépôt Feu220, colle ce message :
 
-> Utilise le skill tiktok pour produire la partie 2 du train à partir de `histoires/le-train_partie2.md`. Reprends `video/train/` dans `video/train-p2/` : même style, même voix (`voix_qwen/essai2_0.wav` comme référence, `atempo=1.25`), même musique (`musique_ref.wav`). Construis les nouveaux décors (corde, levier en bois, foule de 20 personnages variés, Rose, Lina) et les nouvelles animations (saut, course, étreinte, foule qui sort des herbes, train qui repart). Applique les règles de rétention de la section 2 : action dès la première image, texte fixe « PARTIE 2 · vous avez voté A » de 0 à 3 s, mots clés en jaune dans les sous-titres, coupes toutes les 1,2 à 1,5 s, durée 50 à 55 s, dernière image = le levier. Envoie-moi une planche de contrôle avant le rendu complet, puis les deux MP4 (avec et sans musique).
+> Utilise le skill tiktok pour produire la partie 2 du train à partir de `histoires/le-train_partie2.md`. Reprends `video/train/` dans `video/train-p2/` : même style, même voix (`voix_qwen/essai2_0.wav` comme référence, `atempo=1.25`), même musique (`musique_ref.wav`). Construis les nouveaux décors (corde, levier en bois, foule de 20 personnages variés, Rose, Lina) et les nouvelles animations (saut, course, étreinte, foule qui sort des herbes, train qui repart). Applique les règles de rétention de la section 2 : action dès la première image, texte fixe « PARTIE 2 » de 0 à 3 s, mots clés en jaune dans les sous-titres, coupes toutes les 1,2 à 1,5 s, durée 50 à 55 s, dernière image = le levier. Envoie-moi une planche de contrôle avant le rendu complet, puis les deux MP4 (avec et sans musique).
 
 Ce que Claude Code fera, dans l'ordre :
 1. Réinstaller les outils si la session est neuve : Whisper, Qwen3-TTS, Demucs, three.js (`references/production.md`). **Attention** : `musique_ref.wav` et l'extrait de voix `essai2_0.wav` ne sont **pas** dans le dépôt (trop lourds, ou fichiers audio ignorés). Dans une nouvelle session, il faudra soit les régénérer (Demucs sur la vidéo de référence, que tu devras renvoyer ; la voix avec `voix_design.py`), soit faire la vidéo dans cette même session.
@@ -109,7 +105,7 @@ Ce que Claude Code fera, dans l'ordre :
 7. Republie la partie 1 en **story** avec « la suite est sortie ».
 
 **Description proposée :**
-> J'ai ouvert la porte qu'on n'ouvre jamais… 🚪 Partie 2 (vous avez voté A).
+> J'ai ouvert la porte qu'on n'ouvre jamais… 🚪 Partie 2.
 > Et maintenant : je cours après le train ou je reste avec Rose ? 👇
 > #histoire #storytime #partie2 #mystere #animation #suspense #fyp #pourtoi
 

@@ -31,7 +31,9 @@
 
 ## Rétention (leçon de la partie 1 : 240 vues)
 - **Première image = action**, jamais un plan large calme. Première phrase = une question sans réponse.
-- **Texte fixe en haut** de 0 à 3 s (« PARTIE 2 · vous avez voté A »).
+- **Texte fixe en haut** dès la première image (accroche ou « PARTIE 2 »). Ne jamais affirmer un résultat de vote qui n'a pas eu lieu.
+- **Annoncer le vote dès le début** (« A ou B ? Tu choisis à la fin »), pas seulement à la fin.
+- Chiffres réels de la partie 1 : 38 % partent à 1 s, 2 % vont au bout, 0 commentaire, 8 % de j'aime.
 - **Une suite doit se comprendre seule** : résumé de 5 s au début, car la plupart des gens n'ont pas vu l'épisode d'avant.
 - **Durée** : 50 à 55 s tant que le compte est petit.
 - **2 ou 3 questions ouvertes** réparties dans la vidéo, avec leur réponse plus tard.
