@@ -28,3 +28,14 @@
 - Trop de personnages ou de votes (5 épisodes avec 5 votes : « trop compliqué »).
 - Une histoire uniquement morale, sans action (« c'est nul, plus d'action »).
 - Le dilemme du tramway pur. Il marche en commentaires, mais il est déjà vu.
+
+## Rétention (leçon de la partie 1 : 240 vues)
+- **Première image = action**, jamais un plan large calme. Première phrase = une question sans réponse.
+- **Texte fixe en haut** de 0 à 3 s (« PARTIE 2 · vous avez voté A »).
+- **Une suite doit se comprendre seule** : résumé de 5 s au début, car la plupart des gens n'ont pas vu l'épisode d'avant.
+- **Durée** : 50 à 55 s tant que le compte est petit.
+- **2 ou 3 questions ouvertes** réparties dans la vidéo, avec leur réponse plus tard.
+- Changement visuel toutes les 1,2 à 1,5 s, un « coup » sonore toutes les 4 à 5 s, **mots clés en jaune** dans les sous-titres.
+- **Fin = cliffhanger + vote pour l'épisode suivant**, et dernière image = première image (la vidéo boucle).
+- Toujours demander les statistiques TikTok (temps moyen, % de visionnage complet, seconde où la courbe chute) avant d'écrire la suite.
+- Exemple : `histoires/le-train_partie2.md`.
