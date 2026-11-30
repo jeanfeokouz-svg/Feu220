@@ -389,7 +389,7 @@ const composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scen
 const bloom=new UnrealBloomPass(new THREE.Vector2(W,H),.32,.5,.92);composer.addPass(bloom);composer.addPass(new OutputPass());
 function shotAt(t){let s=TL.shots[0];for(const x of TL.shots)if(t>=x.start)s=x;return s}
 window.TOTAL=TL.total;
-const NOCUT=new Set(["2","3","10","21","25","18"]);const CUT=1.6;
+const NOCUT=new Set(["2","3","10","21","25","18","20"]);const CUT=1.6;
 function rhythm(id,lt,dur,t){
   if(!NOCUT.has(id)&&dur>CUT*1.35){const k=Math.floor(lt/CUT);const v=k%3;const dir=(hash(+id*7+k)>.5?1:-1);
     if(v===1){cam.fov*=0.7}
