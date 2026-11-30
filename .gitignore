@@ -13,3 +13,5 @@ video/train/musique_ref.wav
 video/train/voix_qwen/v_*.wav
 video/train/frames_r/
 video/train/remix_*.wav
+video/train/voix_qwen/*.mp3
+video/train/voix_qwen/*.txt

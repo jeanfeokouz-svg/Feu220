@@ -47,9 +47,7 @@ for i,w in enumerate(words):
     col='{\\c&H0033D6FF&}' if key(w['w']) in JAUNE else ''
     L.append(f"Dialogue: 0,{ts(w['t'])},{ts(end)},Mot,,0,0,0,,{{\\pos(540,1215)\\fscx122\\fscy122\\t(0,80,\\fscx100\\fscy100)}}{col}{w['w']}")
 vote=[x for x in segs if x[0]=='25'][0][1]
-HAUT=[(0,3.2,"L'air du dehors\\Ndevait me tuer."),
-      (3.4,9.0,"À la fin, c'est TOI\\Nqui choisis : A ou B"),
-      (30,34.5,"Reste jusqu'au bout :\\Nc'est toi qui décides")]
+HAUT=[]   # bandeau en haut retiré (gênait)
 for a,b,txt in HAUT:
     st='Accroche' if a==0 else 'Rappel'
     L.append(f"Dialogue: 1,{ts(a)},{ts(min(b,vote))},{st},,0,0,0,,{{\\fad(0,150)}}{txt}")
