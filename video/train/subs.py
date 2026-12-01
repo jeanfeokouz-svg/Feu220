@@ -26,7 +26,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 open('sous-titres.ass','w',encoding='utf-8').write(H+"\n".join(L)+"\n")
 # coupes (même règle que la scène)
-NOCUT={"2","3","10","21","25","18","20","23"};CUT=1.6;c=[]
+NOCUT={"2","3","10","21","25","18","20","23"};CUT=999;c=[]
 for s in TL['shots']:
     c.append(s['start'])
     if s['id'] not in NOCUT and s['dur']>CUT*1.35:

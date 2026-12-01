@@ -293,7 +293,7 @@ function put(C,x,y,z,ry=0,parent=IN){C.g.visible=true;parent.add(C.g);C.g.positi
 function sitPose(C){for(const l of C.legs)l.rotation.x=-Math.PI/2*.95;C.g.position.y+=-2*C.s+.25}
 function walk(C,t,amp=.6,sp=8){C.legs[0].rotation.x=Math.sin(t*sp)*amp;C.legs[1].rotation.x=-Math.sin(t*sp)*amp;C.arms[0].rotation.x=-Math.sin(t*sp)*amp*.7;C.arms[1].rotation.x=Math.sin(t*sp)*amp*.7}
 function breathe(C,t,k=1){C.torso.scale.y=1+Math.sin(t*2.2)*.012*k}
-function trainAt(x,t,sway=1){train.position.set(x,0,0);train.rotation.x=Math.sin(t*7.3)*.0025*sway;train.position.y=Math.sin(t*13)*.008*sway}
+function trainAt(x,t,sway=1){train.position.set(x,0,0);train.rotation.x=Math.sin(t*1.9)*.0007*sway;train.position.y=Math.sin(t*3.1)*.002*sway}
 function decel(u,dur,xEnd,v0){const s=Math.min(u,dur);return xEnd-v0*(dur-s)*(dur-s)/(2*dur)}
 function sunFollow(){const tp=train.position;const d=skyU.sun.value;sun.position.set(tp.x+d.x*120,d.y*120+10,d.z*120);sun.target.position.set(tp.x,0,0)}
 const flash=document.getElementById("flash"),fade=document.getElementById("fade"),vote=document.getElementById("vote");
@@ -390,16 +390,12 @@ const bloom=new UnrealBloomPass(new THREE.Vector2(W,H),.32,.5,.92);composer.addP
 function shotAt(t){let s=TL.shots[0];for(const x of TL.shots)if(t>=x.start)s=x;return s}
 window.TOTAL=TL.total;
 const NOCUT=new Set(["2","3","10","21","25","18","20","23"]);const CUT=1.6;
-function rhythm(id,lt,dur,t){
-  if(!NOCUT.has(id)&&dur>CUT*1.35){const k=Math.floor(lt/CUT);const v=k%3;const dir=(hash(+id*7+k)>.5?1:-1);
-    if(v===1){cam.fov*=0.9}
-    else if(v===2){const off=cam.position.clone().sub(LOOK);off.applyAxisAngle(new THREE.Vector3(0,1,0),.2*dir);cam.position.copy(LOOK).add(off);cam.lookAt(LOOK);cam.fov*=0.97}
-    const e=lt-k*CUT;cam.fov*=1+0.07*Math.max(0,1-e/0.22);}
-  else{cam.fov*=1+0.06*Math.max(0,1-lt/0.22)}
-  cam.fov=Math.min(75,cam.fov*1.2);
-  cam.rotateX(Math.sin(t*1.7)*.006+Math.sin(t*4.3)*.002);cam.rotateY(Math.sin(t*1.3+1)*.006);cam.rotateZ(Math.sin(t*0.9+2)*.008);
+function rhythm(id,lt,dur,t,u){
+  // version « smooth » : pas de sous-coupes, pas de tremblement, juste un lent travelling avant continu
+  const e=u*u*(3-2*u);
+  cam.fov=Math.min(75,cam.fov*1.2*(1-0.07*e));
   cam.updateProjectionMatrix();}
-window.renderAt=(t)=>{const s=shotAt(t);resetAll();const lt=Math.max(0,t-s.start);const u=clamp(lt/s.dur);SH[s.id](u,lt,s.dur);rhythm(s.id,lt,s.dur,t);sunFollow();composer.render();return s.id};
+window.renderAt=(t)=>{const s=shotAt(t);resetAll();const lt=Math.max(0,t-s.start);const u=clamp(lt/s.dur);SH[s.id](u,lt,s.dur);rhythm(s.id,lt,s.dur,t,u);sunFollow();composer.render();return s.id};
 window.CUTS=()=>{const c=[];for(const s of TL.shots){c.push(s.start);if(!NOCUT.has(s.id)&&s.dur>CUT*1.35)for(let x=CUT;x<s.dur-.3;x+=CUT)c.push(s.start+x)}return c};
 await document.fonts.ready;
 window.__ready=true;
