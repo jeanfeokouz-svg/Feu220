@@ -41,62 +41,41 @@ const W_HALF = 4.2; // la moitié droite (x >= 5) reste vide
 const TITLE_Y = 0.45;
 const TOP = 1.45; // début du contenu
 
-// Layouts : titre toujours au même endroit, aligné à gauche
-const titleOpts = (w) => ({
-  name: "title",
-  type: "title",
-  x: X, y: TITLE_Y, w, h: 0.75,
-  fontFace: THEME.headFontFace, fontSize: 30, bold: true,
-  color: C.text1, align: "left", valign: "top", margin: 0,
-});
-pres.defineSlideMaster({
-  title: "Couverture",
-  background: { color: "FFFFFF" },
-  objects: [{
-    placeholder: {
-      options: {
-        name: "title", type: "title",
-        x: X, y: 1.55, w: W_HALF, h: 1.0,
-        fontFace: THEME.headFontFace, fontSize: 48, bold: true,
-        color: C.text1, align: "left", valign: "top", margin: 0,
-      },
-      text: "",
-    },
-  }],
-});
-pres.defineSlideMaster({
-  title: "Titre seul",
-  background: { color: "FFFFFF" },
-  objects: [{ placeholder: { options: titleOpts(W_FULL), text: "" } }],
-});
-pres.defineSlideMaster({
-  title: "Titre seul - moitie gauche",
-  background: { color: "FFFFFF" },
-  objects: [{ placeholder: { options: titleOpts(W_HALF), text: "" } }],
-});
+// Un seul layout vide (fond blanc). Tout est positionné explicitement sur chaque
+// diapo, sans héritage de placeholder : les lecteurs mobiles (aperçu iPhone,
+// Keynote, etc.) respectent mieux les positions et tailles écrites en dur.
+pres.defineSlideMaster({ title: "Blanc", background: { color: "FFFFFF" }, objects: [] });
 
-// Aides
-const body = { fontFace: THEME.bodyFontFace, isTextBox: true, margin: 0, align: "left", valign: "top" };
-function card(slide, name, x, y, w, h, opts = {}) {
-  slide.addShape(pres.shapes.ROUNDED_RECTANGLE, {
-    x, y, w, h, rectRadius: 0.08,
+const body = { fontFace: THEME.bodyFontFace, isTextBox: true, margin: 0, align: "left", valign: "top", fit: "none" };
+const TITLE_STYLE = { fontFace: THEME.headFontFace, fontSize: 30, bold: true, color: C.text1 };
+
+function newSlide(section, title, half) {
+  const s = pres.addSlide({ masterName: "Blanc", sectionTitle: section });
+  if (title) {
+    s.addText(title, {
+      ...body, ...TITLE_STYLE, x: X, y: TITLE_Y, w: half ? W_HALF : W_FULL, h: 0.7,
+      valign: "top", objectName: "Titre",
+    });
+  }
+  return s;
+}
+// Carte = une seule forme qui contient son texte (le texte ne peut pas se décaler de sa carte)
+function card(slide, name, runs, x, y, w, h, opts = {}) {
+  slide.addText(runs, {
+    shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.08,
+    x, y, w, h,
     fill: { color: opts.white ? C.background1 : C.background2 },
     line: opts.white ? { color: C.accent5, width: 0.75 } : { type: "none" },
+    fontFace: THEME.bodyFontFace, align: "left", valign: opts.valign || "middle",
+    margin: opts.margin || [16, 16, 10, 10], fit: "none",
     objectName: name,
   });
 }
-// Bloc « nom en bordeaux + description »
-function labelBlock(slide, name, x, y, w, h, label, lines, sizes = { label: 18, text: 15 }) {
-  const runs = [{
-    text: label,
-    options: { bold: true, color: C.accent1, fontSize: sizes.label, fontFace: THEME.headFontFace, breakLine: true, paraSpaceAfter: 4 },
-  }];
-  lines.forEach((t, i) => runs.push({
-    text: t,
-    options: { color: C.text2, fontSize: sizes.text, breakLine: i < lines.length - 1 },
-  }));
-  slide.addText(runs, { ...body, x, y, w, h, objectName: name });
-}
+const lbl = (t, size = 18, br = true) => ({
+  text: t, options: { fontFace: THEME.headFontFace, bold: true, color: C.accent1, fontSize: size, breakLine: br, paraSpaceAfter: 4 },
+});
+const txt = (t, size = 15, color = C.text2, br = false) => ({ text: t, options: { color, fontSize: size, breakLine: br } });
+const key = (t) => ({ text: t, options: { bold: true, fontSize: 14, color: C.accent1, breakLine: true, paraSpaceAfter: 2 } });
 
 // ---------- Notes de l'orateur (brouillon à remplacer par votre texte) ----------
 const NOTES = {
@@ -158,44 +137,39 @@ Merci de nous avoir écoutés. Avez-vous des questions ?`,
 // ---------- 1. Titre ----------
 {
   pres.addSection({ title: "Introduction" });
-  const s = pres.addSlide({ masterName: "Couverture", sectionTitle: "Introduction" });
-  s.addText("Britannicus", { placeholder: "title" });
-  s.addText("Jean Racine, 1669", {
-    ...body, x: X, y: 2.65, w: W_HALF, h: 0.45, fontSize: 22, color: C.text2, objectName: "Sous-titre",
-  });
-  s.addText("Raphaël et Feodor", {
-    ...body, x: X, y: 3.55, w: W_HALF, h: 0.4, fontSize: 18, bold: true, color: C.accent1, objectName: "Auteurs",
-  });
+  const s = newSlide("Introduction", null);
+  // Un seul bloc : les trois lignes ne peuvent pas se chevaucher
+  s.addText([
+    { text: "Britannicus", options: { fontFace: THEME.headFontFace, bold: true, fontSize: 40, color: C.text1, breakLine: true, paraSpaceAfter: 10 } },
+    { text: "Jean Racine, 1669", options: { fontSize: 22, color: C.text2, breakLine: true, paraSpaceAfter: 30 } },
+    { text: "Raphaël et Feodor", options: { fontSize: 18, bold: true, color: C.accent1 } },
+  ], { ...body, x: X, y: 1.7, w: W_HALF, h: 2.6, objectName: "Couverture" });
   s.addNotes(NOTES[1]);
 }
 
 // ---------- 2. Introduction et problématique ----------
 {
-  const s = pres.addSlide({ masterName: "Titre seul", sectionTitle: "Introduction" });
-  s.addText("Introduction et problématique", { placeholder: "title" });
+  const s = newSlide("Introduction", "Introduction et problématique");
   const b = (t) => ({ text: t, options: { bold: true, color: C.text1 } });
   const g = (t, br) => ({ text: t, options: { color: C.text2, breakLine: !!br } });
   s.addText([
     b("Rome, 55 apr. J.-C. : "), g("Néron, empereur à 17 ans", true),
-    b("Agrippine"), g(" (sa mère)    "), b("Britannicus"), g(" (le véritable héritier)    "), b("Junie"), g(" (sa fiancée)"),
-  ], { ...body, x: X, y: TOP, w: W_FULL, h: 0.7, fontSize: 16, paraSpaceAfter: 6, objectName: "Contexte" });
+    b("Agrippine"), g(" (sa mère)   "), b("Britannicus"), g(" (le véritable héritier)   "), b("Junie"), g(" (sa fiancée)"),
+  ], { ...body, x: X, y: TOP - 0.1, w: W_FULL, h: 0.75, fontSize: 16, paraSpaceAfter: 6, objectName: "Contexte" });
 
-  card(s, "Carte problématique", X, 2.3, W_FULL, 1.2);
-  s.addText([
-    { text: "Problématique", options: { bold: true, fontSize: 14, color: C.accent1, breakLine: true, paraSpaceAfter: 4 } },
+  card(s, "Problématique", [
+    key("Problématique"),
     { text: "Comment la parole révèle-t-elle la passion et les dilemmes qui mènent Néron au crime ?",
-      options: { fontFace: THEME.headFontFace, italic: true, fontSize: 20, color: C.text1 } },
-  ], { ...body, x: X + 0.25, y: 2.45, w: W_FULL - 0.5, h: 0.95, objectName: "Problématique" });
+      options: { fontFace: THEME.headFontFace, italic: true, fontSize: 19, color: C.text1 } },
+  ], X, 2.25, W_FULL, 1.35);
 
   const plan = ["L'art de la parole", "La passion", "Les dilemmes"];
   const bw = (W_FULL - 2 * 0.3) / 3;
   plan.forEach((t, i) => {
-    const x = X + i * (bw + 0.3);
-    card(s, `Carte plan ${i + 1}`, x, 3.85, bw, 0.9, { white: true });
-    s.addText([
+    card(s, `Plan ${i + 1}`, [
       { text: `${i + 1}.  `, options: { fontFace: THEME.headFontFace, bold: true, fontSize: 22, color: C.accent1 } },
       { text: t, options: { fontSize: 16, color: C.text1 } },
-    ], { ...body, x: x + 0.2, y: 3.85, w: bw - 0.4, h: 0.9, valign: "middle", objectName: `Plan ${i + 1}` });
+    ], X + i * (bw + 0.3), 3.9, bw, 0.9, { white: true });
   });
   s.addNotes(NOTES[2]);
 }
@@ -203,24 +177,20 @@ Merci de nous avoir écoutés. Avez-vous des questions ?`,
 // ---------- 3. Vocabulaire ----------
 {
   pres.addSection({ title: "Vocabulaire" });
-  const s = pres.addSlide({ masterName: "Titre seul", sectionTitle: "Vocabulaire" });
-  s.addText("Le vocabulaire utile", { placeholder: "title" });
+  const s = newSlide("Vocabulaire", "Le vocabulaire utile");
   const mots = [
     ["Tragédie", "pièce sérieuse qui finit mal"],
-    ["Classicisme", "ordre, raison, règles (XVIIe\u00A0siècle)"],
+    ["Classicisme", "ordre, raison, règles (XVIIe siècle)"],
     ["Bienséances", "la violence est racontée, pas montrée"],
     ["Alexandrin", "vers de 12 syllabes"],
     ["Tirade", "longue prise de parole"],
     ["Rhétorique", "l'art de convaincre, séduire ou tromper"],
   ];
-  const gap = 0.3;
-  const cw = (W_FULL - 2 * gap) / 3;
-  const ch = 1.5;
+  const gap = 0.3, cw = (W_FULL - 2 * gap) / 3, ch = 1.55;
   mots.forEach(([m, d], i) => {
     const col = i % 3, row = Math.floor(i / 3);
-    const x = X + col * (cw + gap), y = TOP + 0.05 + row * (ch + gap);
-    card(s, `Carte ${m}`, x, y, cw, ch);
-    labelBlock(s, m, x + 0.2, y + 0.22, cw - 0.4, ch - 0.4, m, [d], { label: 20, text: 15 });
+    card(s, m, [lbl(m, 20), txt(d, 15)], X + col * (cw + gap), TOP + 0.05 + row * (ch + gap), cw, ch,
+      { valign: "top", margin: [14, 14, 10, 14] });
   });
   s.addNotes(NOTES[3]);
 }
@@ -228,91 +198,80 @@ Merci de nous avoir écoutés. Avez-vous des questions ?`,
 // ---------- 4. L'art de la parole ----------
 {
   pres.addSection({ title: "1. L'art de la parole" });
-  const s = pres.addSlide({ masterName: "Titre seul - moitie gauche", sectionTitle: "1. L'art de la parole" });
-  s.addText("L'art de la parole", { placeholder: "title" });
+  const s = newSlide("1. L'art de la parole", "L'art de la parole", true);
   const items = [
     ["Narcisse", "flatte et manipule"],
     ["Burrhus", "parle avec franchise"],
     ["Junie", "forcée de mentir pour sauver Britannicus"],
   ];
-  items.forEach(([n, d], i) => labelBlock(s, n, X, TOP + i * 0.82, W_HALF, 0.75, n, [d]));
-  card(s, "Carte idée clé", X, 4.05, W_HALF, 0.9);
-  s.addText([
-    { text: "Idée clé", options: { bold: true, fontSize: 14, color: C.accent1, breakLine: true, paraSpaceAfter: 2 } },
+  const runs = [];
+  items.forEach(([n, d], i) => {
+    runs.push(lbl(n, 18));
+    runs.push({ text: d, options: { color: C.text2, fontSize: 15, breakLine: i < items.length - 1, paraSpaceAfter: 14 } });
+  });
+  s.addText(runs, { ...body, x: X, y: TOP, w: W_HALF, h: 2.45, objectName: "Personnages" });
+  card(s, "Idée clé", [
+    key("Idée clé"),
     { text: "La parole est un pouvoir", options: { fontFace: THEME.headFontFace, fontSize: 20, color: C.text1 } },
-  ], { ...body, x: X + 0.2, y: 4.05, w: W_HALF - 0.4, h: 0.9, valign: "middle", objectName: "Idée clé" });
+  ], X, 4.05, W_HALF, 0.95);
   s.addNotes(NOTES[4]);
 }
 
 // ---------- 5. La passion ----------
 {
   pres.addSection({ title: "2. La passion" });
-  const s = pres.addSlide({ masterName: "Titre seul - moitie gauche", sectionTitle: "2. La passion" });
-  s.addText("La passion", { placeholder: "title" });
-  labelBlock(s, "Néron", X, TOP, W_HALF, 1.1, "Néron", [
-    "amour cruel : jalousie, désir de pouvoir",
-    "veut dominer, pas protéger",
-  ]);
-  labelBlock(s, "Britannicus et Junie", X, 2.65, W_HALF, 0.75, "Britannicus et Junie", [
-    "amour sincère, prêt au sacrifice",
-  ]);
-  card(s, "Carte idée clé", X, 3.7, W_HALF, 1.25);
+  const s = newSlide("2. La passion", "La passion", true);
   s.addText([
-    { text: "Idée clé", options: { bold: true, fontSize: 14, color: C.accent1, breakLine: true, paraSpaceAfter: 2 } },
+    lbl("Néron", 18),
+    { text: "amour cruel : jalousie, désir de pouvoir", options: { color: C.text2, fontSize: 15, breakLine: true } },
+    { text: "veut dominer, pas protéger", options: { color: C.text2, fontSize: 15, breakLine: true, paraSpaceAfter: 14 } },
+    lbl("Britannicus et Junie", 18),
+    { text: "amour sincère, prêt au sacrifice", options: { color: C.text2, fontSize: 15 } },
+  ], { ...body, x: X, y: TOP, w: W_HALF, h: 2.0, objectName: "Personnages" });
+  card(s, "Idée clé", [
+    key("Idée clé"),
     { text: "Une passion qui détruit", options: { fontFace: THEME.headFontFace, fontSize: 20, color: C.text1, breakLine: true } },
     { text: "Une passion qui protège", options: { fontFace: THEME.headFontFace, fontSize: 20, color: C.text1 } },
-  ], { ...body, x: X + 0.2, y: 3.7, w: W_HALF - 0.4, h: 1.25, valign: "middle", objectName: "Idée clé" });
+  ], X, 3.7, W_HALF, 1.3);
   s.addNotes(NOTES[5]);
 }
 
 // ---------- 6. Les dilemmes ----------
 {
   pres.addSection({ title: "3. Les dilemmes" });
-  const s = pres.addSlide({ masterName: "Titre seul", sectionTitle: "3. Les dilemmes" });
-  s.addText("Les dilemmes", { placeholder: "title" });
+  const s = newSlide("3. Les dilemmes", "Les dilemmes");
   const d = [
     ["Junie", "dire la vérité ou sauver Britannicus"],
     ["Burrhus", "rester loyal ou dire la vérité"],
     ["Agrippine", "soutenir son fils ou garder son pouvoir"],
     ["Néron", "rester raisonnable ou devenir tyran"],
   ];
-  const gap = 0.3;
-  const cw = (W_FULL - gap) / 2;
-  const ch = 1.05;
+  const gap = 0.3, cw = (W_FULL - gap) / 2, ch = 1.2;
   d.forEach(([n, t], i) => {
     const col = i % 2, row = Math.floor(i / 2);
-    const x = X + col * (cw + gap), y = TOP + 0.05 + row * (ch + gap);
-    card(s, `Carte ${n}`, x, y, cw, ch);
-    labelBlock(s, n, x + 0.25, y + 0.2, cw - 0.5, ch - 0.3, n, [t], { label: 20, text: 16 });
+    card(s, n, [lbl(n, 20), txt(t, 15)], X + col * (cw + gap), TOP + row * (ch + gap), cw, ch);
   });
   s.addText([
     { text: "Dénouement : ", options: { bold: true, color: C.accent1 } },
     { text: "Britannicus empoisonné pendant un banquet de réconciliation", options: { color: C.text1 } },
-  ], { ...body, x: X, y: 4.35, w: W_FULL, h: 0.45, fontSize: 18, objectName: "Dénouement" });
+  ], { ...body, x: X, y: 4.5, w: W_FULL, h: 0.6, fontSize: 17, objectName: "Dénouement" });
   s.addNotes(NOTES[6]);
 }
 
 // ---------- 7. Conclusion ----------
 {
   pres.addSection({ title: "Conclusion" });
-  const s = pres.addSlide({ masterName: "Titre seul", sectionTitle: "Conclusion" });
-  s.addText("Conclusion", { placeholder: "title" });
+  const s = newSlide("Conclusion", "Conclusion");
   s.addText([
     { text: "La parole : ", options: { bold: true, color: C.text1 } },
     { text: "une arme et le miroir des passions", options: { color: C.text2, breakLine: true } },
     { text: "Passion et dilemmes ", options: { bold: true, color: C.text1 } },
     { text: "mènent au drame", options: { color: C.text2 } },
-  ], { ...body, x: X, y: TOP, w: W_FULL, h: 0.9, fontSize: 18, paraSpaceAfter: 8, objectName: "Bilan" });
+  ], { ...body, x: X, y: TOP, w: W_FULL, h: 1.0, fontSize: 18, paraSpaceAfter: 8, objectName: "Bilan" });
 
-  const gap = 0.3;
-  const cw = (W_FULL - gap) / 2;
+  const gap = 0.3, cw = (W_FULL - gap) / 2;
   [["Corneille", "le devoir l'emporte"], ["Racine", "la passion l'emporte"]].forEach(([n, t], i) => {
-    const x = X + i * (cw + gap);
-    card(s, `Carte ${n}`, x, 2.85, cw, 1.6);
-    s.addText([
-      { text: n, options: { fontFace: THEME.headFontFace, bold: true, fontSize: 26, color: C.accent1, breakLine: true, paraSpaceAfter: 6 } },
-      { text: t, options: { fontSize: 20, color: C.text1 } },
-    ], { ...body, x: x + 0.3, y: 2.85, w: cw - 0.6, h: 1.6, valign: "middle", objectName: n });
+    card(s, n, [lbl(n, 26), txt(t, 20, C.text1)], X + i * (cw + gap), 2.85, cw, 1.6, { margin: [22, 22, 12, 12] });
   });
   s.addNotes(NOTES[7]);
 }
