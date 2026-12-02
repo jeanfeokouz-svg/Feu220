@@ -62,7 +62,7 @@ function newSlide(section, title, half) {
 // Carte = une seule forme qui contient son texte (le texte ne peut pas se décaler de sa carte)
 function card(slide, name, runs, x, y, w, h, opts = {}) {
   slide.addText(runs, {
-    shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.08,
+    shape: pres.shapes.RECTANGLE,
     x, y, w, h,
     fill: { color: opts.white ? C.background1 : C.background2 },
     line: opts.white ? { color: C.accent5, width: 0.75 } : { type: "none" },
@@ -276,11 +276,35 @@ Merci de nous avoir écoutés. Avez-vous des questions ?`,
   s.addNotes(NOTES[7]);
 }
 
+// Compatibilité avec l'aperçu iPhone (Coup d'œil / Fichiers) : il confond les formes
+// qui portent le même identifiant sur des diapos différentes. On rend chaque
+// identifiant unique dans tout le fichier, et on écrit « pas de contour » en clair.
+async function fixForViewers(file) {
+  const fs = require("fs");
+  const JSZip = require("jszip");
+  const zip = await JSZip.loadAsync(fs.readFileSync(file));
+  const slides = Object.keys(zip.files).filter((f) => /^ppt\/slides\/slide\d+\.xml$/.test(f));
+  for (const f of slides) {
+    const n = Number(f.match(/slide(\d+)\.xml/)[1]);
+    let xml = await zip.file(f).async("string");
+    xml = xml.replace(/<p:cNvPr id="(\d+)"/g, (m, id) => (id === "1" ? m : `<p:cNvPr id="${n * 1000 + Number(id)}"`));
+    xml = xml.replace(/<a:ln><\/a:ln>/g, "<a:ln><a:noFill/></a:ln>");
+    zip.file(f, xml);
+  }
+  // Nouvelle archive sans entrées de dossiers (gênent certains services en ligne)
+  const out = new JSZip();
+  for (const f of Object.keys(zip.files)) {
+    if (!zip.files[f].dir) out.file(f, await zip.file(f).async("nodebuffer"), { createFolders: false });
+  }
+  fs.writeFileSync(file, await out.generateAsync({ type: "nodebuffer", compression: "DEFLATE" }));
+}
+
 (async () => {
   await pres.writeFile({ fileName: OUT });
   if (APPLY_THEME) {
     const { applyTheme } = require(APPLY_THEME);
     await applyTheme(OUT, THEME);
   }
+  await fixForViewers(OUT);
   console.log("OK", OUT);
 })();
